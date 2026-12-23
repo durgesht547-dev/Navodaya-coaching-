@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navodaya Coaching Class - Live A4 Form & Record Manager</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-offline {
+      background: #166534;
+      color: #dcfce7;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #991b1b; }
+    .btn-dark { background: #334155; color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 8px;
+      margin: 14px 18px 0;
+      width: fit-content;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Main Split Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 16px;
+      padding: 14px 18px 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .panel h2 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+
+    .photo-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .logo-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* A4 Preview Container */
+    .preview-shell {
+      background: #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .preview-toolbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .a4-scaler-outer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .a4-scaler-inner {
+      transform-origin: top center;
+      width: 794px;
+      height: 1123px;
+    }
+
+    /* Exact A4 Page Styling */
+    .a4-page {
+      width: 794px;
+      height: 1123px;
+      background: #fff;
+      color: #000;
+      padding: 42px 48px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      font-family: "Times New Roman", "Segoe UI", "Noto Sans Devanagari", serif;
+      border: 1px solid #94a3b8;
+    }
+
+    .a4-header {
+      display: grid;
+      grid-template-columns: 165px 1fr 125px;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    /* Print-safe Adani Foundation Logo (No SVG gradient clipping issues) */
+    .logo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .logo-custom-img {
+      max-width: 155px;
+      max-height: 85px;
+      object-fit: contain;
+    }
+
+    .adani-wordmark {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+      display: flex;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .adani-wordmark .c1 { color: #0072bc; }
+    .adani-wordmark .c2 { color: #3d51a4; }
+    .adani-wordmark .c3 { color: #753b95; }
+    .adani-wordmark .c4 { color: #a72b7b; }
+    .adani-wordmark .c5 { color: #d31e5b; }
+
+    .adani-divider {
+      width: 128px;
+      height: 1.5px;
+      background: #475569;
+      margin: 4px 0 3px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .adani-sub {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #334155;
+      letter-spacing: 0.4px;
+    }
+
+    .header-title {
+      text-align: center;
+    }
+
+    .header-title h2 {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+      border: none;
+      padding: 0;
+      display: block;
+    }
+
+    .header-title p {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .photo-box {
+      width: 118px;
+      height: 148px;
+      border: 1.5px solid #000;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      color: #475569;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .form-fields-area {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .line-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .line-row.two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+
+    .field-pair {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .bullet {
+      font-weight: bold;
+      margin-right: 4px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      white-space: nowrap;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 14.5px;
+    }
+
+    .field-value {
+      flex: 1;
+      border-bottom: 1.5px dotted #1e293b;
+      padding: 0 6px 2px;
+      min-height: 22px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #000;
+      word-break: break-word;
+    }
+
+    /* Consent Letter */
+    .consent-section {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid #cbd5e1;
+      font-family: "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif;
+    }
+
+    .consent-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-bottom: 18px;
+    }
+
+    .consent-text {
+      font-size: 15.5px;
+      line-height: 2.05;
+      text-align: justify;
+    }
+
+    .inline-fill {
+      display: inline-block;
+      min-width: 135px;
+      border-bottom: 1.5px dotted #000;
+      text-align: center;
+      font-weight: 700;
+      padding: 0 8px;
+      line-height: 1.3;
+    }
+
+    .signatures {
+      margin-top: auto;
+      padding-top: 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .sig-col {
+      text-align: center;
+      min-width: 170px;
+      border-top: 1px solid transparent;
+      padding-top: 8px;
+    }
+
+    /* Records View */
+    .records-view {
+      display: none;
+      padding: 14px 18px 28px;
+    }
+
+    .records-view.active {
+      display: block;
+    }
+
+    .records-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      max-width: 300px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .thumb-img {
+      width: 34px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Camera Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-card video {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; }
+
+    /* Print Container for Batch All Forms */
+    #batchPrintContainer {
+      display: none;
+    }
+
+    /* Print Rules */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .topbar, .tabs, .editor-panel, .preview-toolbar, .records-view, .modal-overlay, .toast {
+        display: none !important;
+      }
+
+      body.printing-single .workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      body.printing-single .preview-shell {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+      }
+
+      body.printing-single .a4-scaler-outer {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      body.printing-single .a4-scaler-inner {
+        transform: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+      }
+
+      body.printing-single #liveA4Page {
+        width: 210mm !important;
+        height: 297mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: avoid !important;
+      }
+
+      body.printing-batch .workspace {
+        display: none !important;
+      }
+
+      body.printing-batch #batchPrintContainer {
+        display: block !important;
+      }
+
+      body.printing-batch #batchPrintContainer .a4-page {
+        width: 210mm !important;
+        height: 297mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+
+      body.printing-batch #batchPrintContainer .a4-page:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="printing-single">
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Navodaya Coaching Class — Form & Record Manager</h1>
+      <span class="badge-offline">● Offline Ready (LocalStorage)</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-primary" onclick="printSingleForm()">Print A4 Form</button>
+      <button class="btn-success" onclick="printAllForms()">All Forms → PDF (<span id="topCount">0</span>)</button>
+      <button class="btn-dark" onclick="exportCSV()">Export CSV</button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabEntryBtn" onclick="switchTab('entry')">Live Form Entry</button>
+    <button class="tab-btn" id="tabRecordsBtn" onclick="switchTab('records')">Saved Records (<span id="tabCount">0</span>)</button>
+  </div>
+
+  <!-- Tab 1: Split Live Editor + A4 Preview -->
+  <main class="workspace" id="entryView">
+    <!-- Left Editor -->
+    <section class="panel editor-panel">
+      <h2>
+        <span id="formModeTitle">Student Details Entry</span>
+        <button class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="clearForm()">New / Clear</button>
+      </h2>
+
+      <input type="hidden" id="editingId" value="" />
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="studentName">Name of the Student *</label>
+          <input type="text" id="studentName" placeholder="e.g. Rahul Verma" oninput="updateLiveForm()" />
+        </div>
+
+        <div class="form-group">
+          <label for="centerName">Center Name</label>
+          <input type="text" id="centerName" placeholder="e.g. Loharsi" value="Loharsi" oninput="updateLiveForm()" />
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" onchange="updateLiveForm()">
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label for="parentName">Father’s / Mother’s Name</label>
+          <input type="text" id="parentName" placeholder="Parent / Guardian Name" oninput="updateLiveForm()" />
+        </div>
+
+        <div class="form-group full">
+          <label for="fatherOccupation">Father’s Occupation</label>
+          <input type="text" id="fatherOccupation" placeholder="e.g. Farmer" oninput="updateLiveForm()" />
+        </div>
+
+        <div class="form-group full">
+          <label for="address">Address (Village / Post)</label>
+          <input type="text" id="address" placeholder="e.g. Village Loharsi, Bilaspur" oninput="updateLiveForm()" />
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" onchange="updateAge(); updateLiveForm()" />
+        </div>
+
+        <div class="form-group">
+          <label for="age">Age (Auto)</label>
+          <input type="text" id="age" placeholder="Auto" readonly style="background:#f8fafc;" />
+        </div>
+
+        <div class="form-group">
+          <label for="admissionDate">Date of Admission</label>
+          <input type="date" id="admissionDate" onchange="updateLiveForm()" />
+        </div>
+
+        <div class="form-group">
+          <label for="mobileNo">Mobile No.</label>
+          <input type="tel" id="mobileNo" maxlength="15" placeholder="10-digit mobile" oninput="updateLiveForm()" />
+        </div>
+
+        <div class="form-group full">
+          <label for="schoolName">School Name (For Record / CSV)</label>
+          <input type="text" id="schoolName" placeholder="e.g. Govt. Primary School Loharsi" oninput="updateLiveForm()" />
+        </div>
+
+        <div class="form-group full">
+          <label for="aadharNo">AADHAR Card No.</label>
+          <input type="text" id="aadharNo" maxlength="14" placeholder="XXXX XXXX XXXX" oninput="formatAadhar(this); updateLiveForm()" />
+        </div>
+
+        <!-- Photo Controls -->
+        <div class="form-group full">
+          <label>Student Passport Photo</label>
+          <div class="photo-controls">
+            <button type="button" class="btn-primary" onclick="openCamera()">Camera (Direct)</button>
+            <button type="button" class="btn-outline" onclick="document.getElementById('photoFileInput').click()">Choose File</button>
+            <button type="button" class="btn-outline" style="color:#b91c1c;" onclick="removePhoto()">Remove</button>
+            <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoFile(event)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Adani Foundation Logo Override -->
+      <div class="logo-controls">
+        <span><strong>Logo:</strong> Adani Foundation (Print-safe)</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px;" onclick="document.getElementById('logoFileInput').click()">Change PNG</button>
+          <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px;" onclick="resetLogo()">Reset</button>
+          <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-success" style="flex:1;justify-content:center;" onclick="saveRecord()">Save Record</button>
+        <button class="btn-primary" onclick="saveAndNew()">Save & Next</button>
+      </div>
+    </section>
+
+    <!-- Right Live A4 Preview -->
+    <section class="preview-shell">
+      <div class="preview-toolbar">
+        <span>Live A4 Form Preview (Exact Print Layout)</span>
+        <span style="font-size:12px;color:#334155;">Auto-scales to fit screen • Prints at 210mm × 297mm</span>
+      </div>
+      <div class="a4-scaler-outer" id="a4ScalerOuter">
+        <div class="a4-scaler-inner" id="a4ScalerInner">
+          <div class="a4-page" id="liveA4Page">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tab 2: Saved Records Dashboard -->
+  <section class="records-view" id="recordsView">
+    <div class="panel">
+      <div class="records-toolbar">
+        <input type="text" class="search-box" id="searchInput" placeholder="Search by name, village, mobile..." oninput="renderRecordsTable()" />
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn-success" onclick="printAllForms()">All Forms → PDF</button>
+          <button class="btn-dark" onclick="exportCSV()">Export Excel (CSV)</button>
+          <button class="btn-outline" onclick="exportJSONBackup()">Backup JSON</button>
+          <button class="btn-outline" onclick="document.getElementById('jsonRestoreInput').click()">Restore JSON</button>
+          <input type="file" id="jsonRestoreInput" accept=".json" style="display:none;" onchange="importJSONBackup(event)" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Photo</th>
+              <th>Student Name</th>
+              <th>Center</th>
+              <th>Parent Name</th>
+              <th>Occupation</th>
+              <th>DOB / Age</th>
+              <th>Gender</th>
+              <th>Mobile</th>
+              <th>Address</th>
+              <th>School</th>
+              <th>AADHAR</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr><td colspan="13" style="text-align:center;color:#64748b;padding:20px;">No records saved yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden container for printing all forms into 1 PDF -->
+  <div id="batchPrintContainer"></div>
+
+  <!-- Camera Modal -->
+  <div class="modal-overlay" id="cameraModal">
+    <div class="modal-card">
+      <h3 style="font-size:15px;">Capture Student Photo</h3>
+      <video id="cameraVideo" autoplay playsinline></video>
+      <canvas id="cameraCanvas" style="display:none;"></canvas>
+      <div style="display:flex;gap:8px;justify-content:space-between;">
+        <button class="btn-outline" onclick="switchCamera()">Flip Camera</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-danger" onclick="closeCamera()">Cancel</button>
+          <button class="btn-success" onclick="capturePhoto()">Capture</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "navodaya_coaching_records_v2";
+    const LOGO_KEY = "navodaya_adani_foundation_logo_v2";
+
+    let records = [];
+    let currentPhoto = "";
+    let customLogo = "";
+    let cameraStream = null;
+    let facingMode = "user";
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      loadFromStorage();
+      setDefaultAdmissionDate();
+      updateLiveForm();
+      renderRecordsTable();
+      setupA4Scaler();
+    });
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        records = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        records = [];
+      }
+      customLogo = localStorage.getItem(LOGO_KEY) || "";
+      updateCounts();
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        showToast("Storage full! Please export CSV/JSON backup & delete old photos.");
+      }
+      updateCounts();
+    }
+
+    function updateCounts() {
+      document.getElementById("topCount").textContent = records.length;
+      document.getElementById("tabCount").textContent = records.length;
+    }
+
+    function setDefaultAdmissionDate() {
+      const adm = document.getElementById("admissionDate");
+      if (!adm.value) {
+        adm.value = new Date().toISOString().split("T")[0];
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDateDisplay(iso) {
+      if (!iso) return "";
+      const parts = iso.split("-");
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function formatAadhar(input) {
+      let digits = input.value.replace(/\D/g, "").slice(0, 12);
+      let grouped = digits.match(/.{1,4}/g);
+      input.value = grouped ? grouped.join(" ") : "";
+    }
+
+    function updateAge() {
+      const dobVal = document.getElementById("dob").value;
+      const ageInput = document.getElementById("age");
+      if (!dobVal) {
+        ageInput.value = "";
+        return;
+      }
+      const dob = new Date(dobVal);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+      ageInput.value = age >= 0 ? `${age} yrs` : "";
+    }
+
+    function getLogoMarkup() {
+      if (customLogo) {
+        return `<img src="${customLogo}" class="logo-custom-img" alt="Adani Foundation Logo" />`;
+      }
+      return `
+        <div class="adani-wordmark" aria-label="adani">
+          <span class="c1">a</span><span class="c2">d</span><span class="c3">a</span><span class="c4">n</span><span class="c5">i</span>
+        </div>
+        <div class="adani-divider"></div>
+        <div class="adani-sub">Foundation</div>
+      `;
+    }
+
+    function buildFormHTML(data) {
+      const photoHtml = data.photo
+        ? `<img src="${data.photo}" alt="Student Photo" />`
+        : `<span>Passport Size<br/>Photo</span>`;
+
+      const dobText = formatDateDisplay(data.dob);
+      const admText = formatDateDisplay(data.admissionDate);
+
+      return `
+        <div>
+          <div class="a4-header">
+            <div class="logo-box">${getLogoMarkup()}</div>
+            <div class="header-title">
+              <h2>NAVODAYA COACHING CLASS</h2>
+              <p>(Adani Foundation Chilhati Cement Works)</p>
+            </div>
+            <div class="photo-box">${photoHtml}</div>
+          </div>
+
+          <div class="form-fields-area">
+            <div class="line-row two-col">
+              <div class="field-pair">
+                <span class="field-label"><span class="bullet">•</span>Name of the Student :</span>
+                <span class="field-value">${escapeHtml(data.studentName)}</span>
+              </div>
+              <div class="field-pair">
+                <span class="field-label">Center Name :</span>
+                <span class="field-value">${escapeHtml(data.centerName)}</span>
+              </div>
+            </div>
+
+            <div class="line-row">
+              <div class="field-pair">
+                <span class="field-label"><span class="bullet">•</span>Father’s/Mother’s Name :</span>
+                <span class="field-value">${escapeHtml(data.parentName)}</span>
+              </div>
+            </div>
+
+            <div class="line-row">
+              <div class="field-pair">
+                <span class="field-label"><span class="bullet">•</span>Father’s occupation :</span>
+                <span class="field-value">${escapeHtml(data.fatherOccupation)}</span>
+              </div>
+            </div>
+
+            <div class="line-row">
+              <div class="field-pair">
+                <span class="field-label"><span class="bullet">•</span>Address :</span>
+                <span class="field-value">${escapeHtml(data.address)}</span>
+              </div>
+            </div>
+
+            <div class="line-row two-col">
+              <div class="field-pair">
+                <span class="field-label"><span class="bullet">•</span>Date of Birth :</span>
+                <span class="field-value">${escapeHtml(dobText)}</span>
+              </div>
+              <div class="field-pair">
+                <span class="field-label">Gender :</span>
+                <span class="field-value">${escapeHtml(data.gender)}</span>
+              </div>
+            </div>
+
+            <div class="line-row">
+              <div class="field-pair">
+                <span class="field-label"><span class="bullet">•</span>Date of Admission :</span>
+                <span class="field-value">${escapeHtml(admText)}</span>
+              </div>
+            </div>
+
+            <div class="line-row">
+              <div class="field-pair">
+                <span class="field-label"><span class="bullet">•</span>Mobile No. :</span>
+                <span class="field-value">${escapeHtml(data.mobileNo)}</span>
+              </div>
+            </div>
+
+            <div class="line-row">
+              <div class="field-pair">
+                <span class="field-label"><span class="bullet">•</span>AADHAR Card No. :</span>
+                <span class="field-value">${escapeHtml(data.aadharNo)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="consent-section">
+            <div class="consent-title">सहमति पत्र</div>
+            <p class="consent-text">
+              मैं <span class="inline-fill">${escapeHtml(data.studentName) || "&nbsp;"}</span>
+              पिता / माता / अभिभावक, <span class="inline-fill">${escapeHtml(data.parentName) || "&nbsp;"}</span>
+              यह सत्यापित करता / करती हूँ कि अपनी स्वेच्छा से एसीसी सी.एस.आर. में संचालित नवोदय कोचिंग क्लास में प्रवेश किया है। मैं नवोदय केन्द्र के नियमों का पालन करूँगा / करूँगी। नवोदय केन्द्र में आने-जाने की सुविधा स्वयं / अभिभावक की होगी। नवोदय कोचिंग क्लास में आने-जाने के दौरान मेरे आवागमन, सुरक्षा एवं स्वास्थ्य संबंधित समस्त जिम्मेदारी पिता / माता / अभिभावक की होगी।
+            </p>
+          </div>
+        </div>
+
+        <div class="signatures">
+          <div class="sig-col">(Signature of Teachers)</div>
+          <div class="sig-col">(Name and signature of Parent)</div>
+          <div class="sig-col">(Signature of Students)</div>
+        </div>
+      `;
+    }
+
+    function getFormData() {
+      return {
+        id: document.getElementById("editingId").value || String(Date.now()),
+        studentName: document.getElementById("studentName").value.trim(),
+        centerName: document.getElementById("centerName").value.trim(),
+        parentName: document.getElementById("parentName").value.trim(),
+        fatherOccupation: document.getElementById("fatherOccupation").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        dob: document.getElementById("dob").value,
+        age: document.getElementById("age").value.trim(),
+        gender: document.getElementById("gender").value,
+        admissionDate: document.getElementById("admissionDate").value,
+        mobileNo: document.getElementById("mobileNo").value.trim(),
+        schoolName: document.getElementById("schoolName").value.trim(),
+        aadharNo: document.getElementById("aadharNo").value.trim(),
+        photo: currentPhoto
+      };
+    }
+
+    function updateLiveForm() {
+      const data = getFormData();
+      document.getElementById("liveA4Page").innerHTML = buildFormHTML(data);
+    }
+
+    function saveRecord() {
+      const data = getFormData();
+      if (!data.studentName) {
+        showToast("Please enter Student Name first!");
+        document.getElementById("studentName").focus();
+        return false;
+      }
+
+      const existingIdx = records.findIndex(r => r.id === data.id);
+      if (existingIdx >= 0) {
+        records[existingIdx] = data;
+        showToast("Student record updated!");
+      } else {
+        records.push(data);
+        showToast("Student record saved locally!");
+      }
+
+      document.getElementById("editingId").value = data.id;
+      document.getElementById("formModeTitle").textContent = "Editing Student Record";
+      saveToStorage();
+      renderRecordsTable();
+      return true;
+    }
+
+    function saveAndNew() {
+      if (saveRecord()) {
+        clearForm();
+      }
+    }
+
+    function clearForm() {
+      document.getElementById("editingId").value = "";
+      document.getElementById("formModeTitle").textContent = "Student Details Entry";
+      document.getElementById("studentName").value = "";
+      document.getElementById("parentName").value = "";
+      document.getElementById("fatherOccupation").value = "";
+      document.getElementById("address").value = "";
+      document.getElementById("dob").value = "";
+      document.getElementById("age").value = "";
+      document.getElementById("gender").value = "";
+      document.getElementById("mobileNo").value = "";
+      document.getElementById("schoolName").value = "";
+      document.getElementById("aadharNo").value = "";
+      setDefaultAdmissionDate();
+      currentPhoto = "";
+      updateLiveForm();
+    }
+
+    function editRecord(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      document.getElementById("editingId").value = rec.id;
+      document.getElementById("formModeTitle").textContent = "Editing Student Record";
+      document.getElementById("studentName").value = rec.studentName || "";
+      document.getElementById("centerName").value = rec.centerName || "";
+      document.getElementById("parentName").value = rec.parentName || "";
+      document.getElementById("fatherOccupation").value = rec.fatherOccupation || "";
+      document.getElementById("address").value = rec.address || "";
+      document.getElementById("dob").value = rec.dob || "";
+      document.getElementById("age").value = rec.age || "";
+      document.getElementById("gender").value = rec.gender || "";
+      document.getElementById("admissionDate").value = rec.admissionDate || "";
+      document.getElementById("mobileNo").value = rec.mobileNo || "";
+      document.getElementById("schoolName").value = rec.schoolName || "";
+      document.getElementById("aadharNo").value = rec.aadharNo || "";
+      currentPhoto = rec.photo || "";
+      updateAge();
+      updateLiveForm();
+      switchTab("entry");
+      showToast("Record loaded into form");
+    }
+
+    function deleteRecord(id) {
+      if (!confirm("Delete this student record?")) return;
+      records = records.filter(r => r.id !== id);
+      saveToStorage();
+      renderRecordsTable();
+      if (document.getElementById("editingId").value === id) {
+        clearForm();
+      }
+      showToast("Record deleted");
+    }
+
+    function renderRecordsTable() {
+      const tbody = document.getElementById("recordsTableBody");
+      const q = (document.getElementById("searchInput").value || "").toLowerCase();
+      const filtered = records.filter(r =>
+        (r.studentName || "").toLowerCase().includes(q) ||
+        (r.parentName || "").toLowerCase().includes(q) ||
+        (r.address || "").toLowerCase().includes(q) ||
+        (r.mobileNo || "").toLowerCase().includes(q) ||
+        (r.centerName || "").toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="13" style="text-align:center;color:#64748b;padding:20px;">No matching records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${r.photo ? `<img src="${r.photo}" class="thumb-img" alt="photo" />` : "-"}</td>
+          <td><strong>${escapeHtml(r.studentName)}</strong></td>
+          <td>${escapeHtml(r.centerName)}</td>
+          <td>${escapeHtml(r.parentName)}</td>
+          <td>${escapeHtml(r.fatherOccupation)}</td>
+          <td>${escapeHtml(formatDateDisplay(r.dob))} ${r.age ? `(${escapeHtml(r.age)})` : ""}</td>
+          <td>${escapeHtml(r.gender)}</td>
+          <td>${escapeHtml(r.mobileNo)}</td>
+          <td>${escapeHtml(r.address)}</td>
+          <td>${escapeHtml(r.schoolName)}</td>
+          <td>${escapeHtml(r.aadharNo)}</td>
+          <td>
+            <button class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="editRecord('${r.id}')">Edit / Form</button>
+            <button class="btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteRecord('${r.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // Tabs
+    function switchTab(tab) {
+      const entryView = document.getElementById("entryView");
+      const recordsView = document.getElementById("recordsView");
+      const tabEntryBtn = document.getElementById("tabEntryBtn");
+      const tabRecordsBtn = document.getElementById("tabRecordsBtn");
+
+      if (tab === "entry") {
+        entryView.style.display = "grid";
+        recordsView.classList.remove("active");
+        tabEntryBtn.classList.add("active");
+        tabRecordsBtn.classList.remove("active");
+        fitA4Scale();
+      } else {
+        entryView.style.display = "none";
+        recordsView.classList.add("active");
+        tabEntryBtn.classList.remove("active");
+        tabRecordsBtn.classList.add("active");
+        renderRecordsTable();
+      }
+    }
+
+    // Auto-scale A4 preview so it never cuts off
+    function setupA4Scaler() {
+      const outer = document.getElementById("a4ScalerOuter");
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => fitA4Scale());
+        ro.observe(outer);
+      }
+      window.addEventListener("resize", fitA4Scale);
+      fitA4Scale();
+    }
+
+    function fitA4Scale() {
+      const outer = document.getElementById("a4ScalerOuter");
+      const inner = document.getElementById("a4ScalerInner");
+      if (!outer || !inner) return;
+      const availableW = outer.clientWidth;
+      if (availableW <= 0) return;
+      const scale = Math.min(1, availableW / 794);
+      inner.style.transform = `scale(${scale})`;
+      outer.style.height = `${Math.ceil(1123 * scale)}px`;
+    }
+
+    // Print Single A4 Form
+    function printSingleForm() {
+      document.body.classList.remove("printing-batch");
+      document.body.classList.add("printing-single");
+      setTimeout(() => window.print(), 100);
+    }
+
+    // Print All Saved Forms as 1 Combined PDF
+    function printAllForms() {
+      if (records.length === 0) {
+        showToast("No saved records yet. Save a student first!");
+        return;
+      }
+      const batch = document.getElementById("batchPrintContainer");
+      batch.innerHTML = records.map(r => `<div class="a4-page">${buildFormHTML(r)}</div>`).join("");
+      document.body.classList.remove("printing-single");
+      document.body.classList.add("printing-batch");
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove("printing-batch");
+          document.body.classList.add("printing-single");
+        }, 500);
+      }, 150);
+    }
+
+    // Photo Compression Helper
+    function compressImageDataUrl(dataUrl, maxW = 360, quality = 0.78) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function handlePhotoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        currentPhoto = await compressImageDataUrl(e.target.result);
+        updateLiveForm();
+        showToast("Photo added!");
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function removePhoto() {
+      currentPhoto = "";
+      updateLiveForm();
+    }
+
+    // Custom Logo Upload
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        customLogo = e.target.result;
+        try {
+          localStorage.setItem(LOGO_KEY, customLogo);
+        } catch (err) {
+          showToast("Logo too large for local storage, applied for this session.");
+        }
+        updateLiveForm();
+        showToast("Custom logo updated!");
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function resetLogo() {
+      customLogo = "";
+      localStorage.removeItem(LOGO_KEY);
+      updateLiveForm();
+      showToast("Reset to default Adani Foundation logo");
+    }
+
+    // Direct Camera Modal
+    async function openCamera() {
+      const modal = document.getElementById("cameraModal");
+      const video = document.getElementById("cameraVideo");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("Camera not supported here — opening file picker.");
+        const fileInput = document.getElementById("photoFileInput");
+        fileInput.setAttribute("capture", "environment");
+        fileInput.click();
+        return;
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode }
+        });
+        video.srcObject = cameraStream;
+        modal.classList.add("open");
+      } catch (err) {
+        showToast("Camera permission blocked — please use Choose File.");
+      }
+    }
+
+    function switchCamera() {
+      facingMode = facingMode === "user" ? "environment" : "user";
+      closeCamera();
+      openCamera();
+    }
+
+    function closeCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      document.getElementById("cameraModal").classList.remove("open");
+    }
+
+    async function capturePhoto() {
+      const video = document.getElementById("cameraVideo");
+      const canvas = document.getElementById("cameraCanvas");
+      canvas.width = video.videoWidth || 480;
+      canvas.height = video.videoHeight || 640;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const rawUrl = canvas.toDataURL("image/jpeg", 0.82);
+      currentPhoto = await compressImageDataUrl(rawUrl);
+      closeCamera();
+      updateLiveForm();
+      showToast("Photo captured!");
+    }
+
+    // Export CSV (Excel friendly)
+    function exportCSV() {
+      if (records.length === 0) {
+        showToast("No records to export!");
+        return;
+      }
+      const headers = [
+        "Sr No", "Student Name", "Center Name", "Father/Mother Name", "Father Occupation",
+        "Address", "Date of Birth", "Age", "Gender", "Date of Admission",
+        "Mobile No", "School Name", "AADHAR Card No"
+      ];
+      const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+      const rows = records.map((r, i) => [
+        i + 1,
+        r.studentName,
+        r.centerName,
+        r.parentName,
+        r.fatherOccupation,
+        r.address,
+        formatDateDisplay(r.dob),
+        r.age,
+        r.gender,
+        formatDateDisplay(r.admissionDate),
+        r.mobileNo,
+        r.schoolName,
+        r.aadharNo
+      ].map(csvCell).join(","));
+
+      const csvContent = "\uFEFF" + [headers.map(csvCell).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Navodaya_Coaching_Records_${new Date().toISOString().split("T")[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Excel/CSV file downloaded!");
+    }
+
+    // Export JSON Backup (includes photos)
+    function exportJSONBackup() {
+      const payload = JSON.stringify({ records, customLogo }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Navodaya_Backup_${new Date().toISOString().split("T")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON Backup downloaded!");
+    }
+
+    // Restore JSON Backup
+    function importJSONBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.records)) {
+            records = data.records;
+            if (data.customLogo) {
+              customLogo = data.customLogo;
+              localStorage.setItem(LOGO_KEY, customLogo);
+            }
+            saveToStorage();
+            renderRecordsTable();
+            updateLiveForm();
+            showToast(`Restored ${records.length} student records!`);
+          } else {
+            showToast("Invalid backup JSON file.");
+          }
+        } catch (err) {
+          showToast("Failed to read backup file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>
